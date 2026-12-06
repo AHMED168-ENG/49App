@@ -892,7 +892,7 @@ router.post('/new-ride-request' , addNormalRide() , handel_validation_errors , v
         const origin = `${parseFloat(user_lat)},${parseFloat(user_lng)}`;
         const destination = `${parseFloat(destination_lat)},${parseFloat(destination_lng)}`;
         
-        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
         const response = await axios.get(url);
         const distance = response.data.rows[0].elements[0].distance.text;
         const duration = response.data.rows[0].elements[0].duration.text;
@@ -931,7 +931,7 @@ router.post('/accept-ride-request/:requestId' , verifyToken, async (req, res, ne
         const origin  = `${parseFloat(rideData.user_lat)},${parseFloat(rideData.user_lng)}`;
         const destination = `${parseFloat(rideData.location.coordinates[1])},${parseFloat(rideData.location.coordinates[0])}`;
         
-        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
         const response = await axios.get(url);
         const distance = response.data.rows[0].elements[0].distance.text;
         let y = info.constant_y
@@ -999,7 +999,7 @@ router.post('/accept-ride-offer/:offerId' , verifyToken, async (req, res, next) 
         const origin  = `${parseFloat(offerData.user_lat)},${parseFloat(offerData.user_lng)}`;
         const destination = `${parseFloat(offerData.location.coordinates[1])},${parseFloat(offerData.location.coordinates[0])}`;
         
-        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
         const response = await axios.get(url);
         const distance = response.data.rows[0].elements[0].distance.text;
         let y = info.constant_y
@@ -1085,7 +1085,7 @@ router.get('/get-expected-price' , getExpectedPrice() , handel_validation_errors
         const origin  = `${parseFloat(user_latitude)},${parseFloat(user_longitude)}`;
         const destination = `${parseFloat(location_latitude)},${parseFloat(location_longitude)}`;
         
-        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
         const response = await axios.get(url);
         const distance = response.data.rows[0].elements[0].distance.text;
         const duration = response.data.rows[0].elements[0].duration.text;
@@ -1111,7 +1111,7 @@ router.get('/tracking-route/:requestId' , async (req, res, next) => {
         const origin  = `${parseFloat(ride.rider_id.location.coordinates[1])},${parseFloat(ride.rider_id.location.coordinates[0])}`;
         const destination  = `${parseFloat(ride.location.coordinates[1])},${parseFloat(ride.location.coordinates[0])}`;
         
-        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
           const response = await axios.get(url);
           const distance = response.data.rows[0].elements[0].distance.text;
           const duration = response.data.rows[0].elements[0].duration.text;
@@ -1202,7 +1202,7 @@ router.delete('/cancel-ride/:id' , cancelRide() , handel_validation_errors , ver
             //     const origin  = `${parseFloat(ride.user_lat)},${parseFloat(ride.user_lng)}`;
             //     const destination = `${parseFloat(ride.location.coordinates[1])},${parseFloat(ride.location.coordinates[0])}`;
                 
-            //     const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+            //     const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
             //     const response = await axios.get(url);
             //     const distance = response.data.rows[0].elements[0].distance.text;
             //     let y = info.constant_y
@@ -1464,7 +1464,7 @@ router.post('/start-ride/:id', verifyToken, async (req, res, next) => {
         const origin  = `${parseFloat(ride.user_lat)},${parseFloat(ride.user_lng)}`;
         const destination = `${parseFloat(ride.location.coordinates[1])},${parseFloat(ride.location.coordinates[0])}`;
         
-        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+        const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
         const response = await axios.get(url);
         const distance = response.data.rows[0].elements[0].distance.text;
         let y = info.constant_y
@@ -1934,7 +1934,7 @@ router.get('/get-requests-offers' , verifyToken , async (req, res, next) => {
             const origin = `${parseFloat(offers.docs[x].to.user_lat)},${parseFloat(offers.docs[x].to.user_lng)}`;
             const destination = `${parseFloat(offers.docs[x].from.user_lat)},${parseFloat(offers.docs[x].from.user_lng)}`;
             
-            const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=AIzaSyB0BtWBSQYdjvND0zL17L3dNdPJWZbG0EY`;
+            const url = `https://maps.googleapis.com/maps/api/distancematrix/json?origins=${origin}&destinations=${destination}&key=${process.env.GOOGLE_MAPS_API_KEY}`;
             const response = await axios.get(url);
             const distance = response.data.rows[0].elements[0].distance.text;
             const duration = response.data.rows[0].elements[0].duration.text;  
